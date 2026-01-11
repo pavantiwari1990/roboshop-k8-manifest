@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: mongodb
+ namespace: roboshop
+ labels: #this labels belongs to deployment
+    app: mongodb
+    tier: db
+    project: roboshop
+spec:
+  replicas: 1
+  selector:
+    matchLabels: # these labels should match with pod
+      app: mongodb
+      tier: db
+      project: roboshop
+  template: # this is the pod defination
+    metadata:
+      labels: 
+        app: mongodb
+        tier: db
+        project: roboshop
+    spec:
+      containers:
+      - name: mongodb
+        image: prashanttiwari9aug/roboshop-mongodb:v1
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: roboshop
+spec:
+  selector:
+    app: mongodb
+    tier: db
+    project: roboshop
+  ports:
+  - name: mongodb-port
+    protocol: TCP
+    port: 27017 # this port belogs to service
+    targetPort: 27017 # this port belogs to container
